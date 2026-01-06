@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Vibrant, premium palette inspired by traditional Chinese reds and modern teal/ink */
+  --background: 0 0% 98%;
+  --foreground: 222 47% 11%;
+  
+  /* Imperial Red - Primary action color */
+  --primary: 354 70% 54%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Jade / Teal - Secondary accents */
+  --secondary: 170 50% 96%;
+  --secondary-foreground: 170 70% 30%;
+  
+  --muted: 210 20% 96%;
+  --muted-foreground: 215 16% 47%;
+  
+  --accent: 38 92% 50%; /* Gold for accents/stars */
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 354 70% 54%;
+  
+  --radius: 1rem;
+  
+  /* Fonts */
+  --font-sans: 'Outfit', sans-serif;
+  --font-chinese-display: 'Ma Shan Zheng', cursive; /* Calligraphic style */
+  --font-chinese-body: 'Noto Serif SC', serif; /* Readable standard */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(255, 100, 100, 0.03), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(50, 200, 180, 0.03), transparent 25%);
+  }
+}
+
+.font-chinese-display {
+  font-family: var(--font-chinese-display);
+}
+
+.font-chinese-body {
+  font-family: var(--font-chinese-body);
+}
+
+/* Custom Scrollbar for Dictionary */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
